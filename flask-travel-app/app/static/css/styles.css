@@ -1,0 +1,33 @@
+/* その他のスタイルは省略 */
+
+.plan-detail img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.plan-detail h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.plan-detail p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #ff4500;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #ff6347;
+}
+

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ plan.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="sidebar">
+        <ul>
+            <li><a href="/">ホーム</a></li>
+            <li><a href="/plans">プラン一覧</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <div class="plan-detail">
+            <img src="{{ url_for('static', filename='images/' ~ plan.image) }}" alt="{{ plan.name }}">
+            <h1>{{ plan.name }}</h1>
+            <p>{{ plan.details }}</p>
+            <button onclick="sharePlan()">共有する</button>
+        </div>
+    </div>
+    <script>
+        function sharePlan() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '{{ plan.name }}',
+                    text: '{{ plan.description }}',
+                    url: window.location.href
+                }).then(() => {
+                    console.log('共有に成功しました');
+                }).catch(console.error);
+            } else {
+                alert('お使いのブラウザでは共有機能がサポートされていません');
+            }
+        }
+    </script>
+</body>
+</html>

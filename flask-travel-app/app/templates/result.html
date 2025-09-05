@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>おすすめプラン一覧</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="sidebar">
+        <ul>
+            <li><a href="/">ホーム</a></li>
+            <li><a href="/plans">プラン一覧</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <div class="grid-container">
+            {% for plan in plans %}
+            <div class="grid-item">
+                <img src="{{ url_for('static', filename='images/' ~ plan.image) }}" alt="{{ plan.name }}">
+                <h3>{{ plan.name }}</h3>
+                <p>{{ plan.description }}</p>
+                <a href="{{ url_for('plan_detail', plan_id=plan.id) }}">詳細を見る</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

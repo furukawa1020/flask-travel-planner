@@ -1,0 +1,6 @@
+-- SQLite
+CREATE TABLE favorites (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    favorite TEXT NOT NULL
+);
+
